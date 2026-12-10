@@ -1,5 +1,5 @@
 // DCC extended Accessories decoder for traffic light
-// (c) Michael Hochmuth https://github.com/Sim-59                                2026-11-03
+// (c) Michael Hochmuth https://github.com/Sim-59                                2026-12-10
 // 6 output ports with PWM
 // CV reading at programming track (PT) is possible with a temporarily circuit for 60 mA load at one port
 //
@@ -40,6 +40,7 @@
 // x x x x  x x x x
 //       +--+-+-+-+------ 5 bit for dim value für LV, LR, AUX1, AUX2, PB3 (AUX2) no PWM -> Soft-Dim in Loop
 //                        Bit0 ... Bit4  (0 ... 31) 1=dark to 31=full brightness, 0 is set to 1
+// CV64 Sub-Versionsnummer
 //
 // writing to CV8 is resetting the decoder
 //    CV1 = 1 default accessory address-LSB 
@@ -72,6 +73,9 @@ NmraDcc Dcc;
 //#define PROG_PIN
 //#define UNO
 
+#define MAN_VERSION       71   // used in init call, is read in CV#7
+#define SUB_VERSION       10
+
 //define the destination board
 #if defined UNO
   #define DCC_PIN          2     // DCC-Signal
@@ -96,8 +100,6 @@ NmraDcc Dcc;
   #define PROG_NEXT_PIN    13    // programming pin
 #endif
   
-#define MAN_VERSION       80   // used in init call, is read in CV#7
-
 #define CV_BLINK_PERIOD   34   // blink period in 0.1s
 #define CV_BLINK_PERC     35   // blink percentage
 #define CV_FADE_OUT1      36   // Fade time out1
@@ -115,6 +117,8 @@ NmraDcc Dcc;
 #define CV_OUT4_DIM       54   // Dimm value PORT4
 #define CV_OUT5_DIM       55   // Dimm value PORT5
 #define CV_OUT6_DIM       56   // Dimm value PORT6
+
+#define CV_SUB_VERSION    64
 
 #define RED1_ON  out1_fadeIn = true; out1_fadeInSet = true; out1_fadeOut = false; Blink_out1 = false;
 #define RED1_OFF out1_fadeOut = true; out1_fadeOutSet = true; out1_fadeIn = false; Blink_out1 = false;
@@ -400,6 +404,7 @@ CVPair FactoryDefaultCVs[] = {
   {CV_OUT4_DIM,22},
   {CV_OUT5_DIM,22},
   {CV_OUT6_DIM,22},
+  {CV_SUB_VERSION,SUB_VERSION},
 };
 
 //uint8_t FactoryDefaultCVIndex = sizeof(FactoryDefaultCVs) / sizeof(CVPair);
