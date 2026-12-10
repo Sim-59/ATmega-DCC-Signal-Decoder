@@ -44,7 +44,7 @@ Für das langsame Ein-/Ausschalten (Fade-In und Fade-Out) der Lichtquellen sind 
 ## DCC-Funktionsdekoder
 
 ### Zielstellung
-Mit dem Dekoder können sechs Ausgänge z.B. in einem Steuerwagen über das DCC-Signal geschaltet werden. Zwei dieser Ausgänge reagieren richtungsabhängig. Die Ausgänge sind dimmbar und können auf Andere Funktionstasten F1 ... F12 gemappt werden.
+Mit dem Dekoder können sechs Ausgänge z.B. in einem Steuerwagen über das DCC-Signal geschaltet werden. Zwei dieser Ausgänge reagieren richtungsabhängig. Die Ausgänge sind dimmbar und können auf andere Funktionstasten gemappt werden. Die Richtungsabhängigkeit soll für 6 unabhängige Ausgänge abschaltbar sein.
 
 ### Software
 Der Arduino-Sketch verwendet die [NmraDcc-Bibliothek](https://github.com/mrrwa/NmraDcc) von [MRRWA](http://mrrwa.org/), die über die Arduino-Bibliotheksverwaltung eingebunden werden kann. 
