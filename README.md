@@ -7,7 +7,8 @@ Zur Erzeugung des ACK-Signals ist ein Anschluss vorgesehen, der vorübergehend z
 
 ## DCC-Signaldekoder
 ### Überblick
-Der **DCC-Signaldekoder** dient der Ansteuerung von Signalen mit den erweiterten Zubehör-Protokoll nach nach [NMRA s-9.2.1](https://www.nmra.org/sites/default/files/standards/sandrp/DCC/S/s-9.2.1_dcc_extended_packet_formats.pdf), Abs. 2.4.2. Entsprechend dieses Protokolls sind 32 Signalbilder an einer Decoderadresse möglich. 3 Bits der 8 verfügbaren sind für andere Zwecke definiert.
+Der **DCC-Signaldekoder** dient der Ansteuerung von Signalen mit den erweiterten Zubehör-Protokoll nach nach [NMRA s-9.2.1](https://www.nmra.org/sites/default/files/standards/sandrp/DCC/S/s-9.2.1_dcc_extended_packet_formats.pdf), Abs. 2.4.2. Entsprechend dieses Protokolls sind 255 Signalbilder an einer Decoderadresse möglich. Im ersten Normentwurf von 2012 wurden nur 5 Bit / 32 Signalbilder definiert. Rocrail unterstützt 32 Signalbilder.
+
 ### Autor
 [Michael Hochmuth](https://github.com/Sim-59)
 
@@ -43,7 +44,7 @@ Für das langsame Ein-/Ausschalten (Fade-In und Fade-Out) der Lichtquellen sind 
 ## DCC-Funktionsdekoder
 
 ### Zielstellung
-Mit dem Dekoder können sechs Ausgänge z.B. in einem Steuerwagen über das DCC-Signal geschaltet werden. Die Ausgänge sind dimmbar und können auf Andere Funktionstasten F1 ... F12 gemappt werden.
+Mit dem Dekoder können sechs Ausgänge z.B. in einem Steuerwagen über das DCC-Signal geschaltet werden. Zwei dieser Ausgänge reagieren richtungsabhängig. Die Ausgänge sind dimmbar und können auf Andere Funktionstasten F1 ... F12 gemappt werden.
 
 ### Software
 Der Arduino-Sketch verwendet die [NmraDcc-Bibliothek](https://github.com/mrrwa/NmraDcc) von [MRRWA](http://mrrwa.org/), die über die Arduino-Bibliotheksverwaltung eingebunden werden kann. 
