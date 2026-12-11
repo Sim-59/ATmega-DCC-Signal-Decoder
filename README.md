@@ -43,5 +43,8 @@ Diese Zuordnung der Vor- zu den Hauptsignalbegriffen wurde realisiert:
 Eine Anpassung der Helligkeit der Lichtquellen kann durch Dimmen mit PWM der ATmega-Ports über Konfigurationsvariablen erfolgen.\
 Für das langsame Ein-/Ausschalten (Fade-In und Fade-Out) der Lichtquellen sind weitere Konfigurationsvariablen definiert.
 
-=weiteres:arduino:bootloader#atmega328) beschrieben.
+## Installation
+Die Platine wird in der Arduino-IDE mit einem ISP-Programmer programmiert. Dafür sind an einer Seite Kontaktflächen angeordnet. Als erstes wird ein Bootloader programmiert. Die Vorgehensweise ist auf dieser [Wiki-Seite](https://simandit.de/simwiki/doku.php?id=weiteres:arduino:bootloader#atmega328) beschrieben.
+Weitere Informationen sind in der Dokumentation beschrieben.
+
 Weitere Informationen sind in der Dokumentation beschrieben.
