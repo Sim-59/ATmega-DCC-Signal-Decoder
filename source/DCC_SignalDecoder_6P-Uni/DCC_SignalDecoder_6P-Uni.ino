@@ -26,7 +26,7 @@
 // CV35, default 35 (35% of time in CV34)- 
 //       +--+-+-+-+------ 5 bit for blink percent (2 ... 98 %, fade-in and on time, without fade-out)
 //
-// CV36 ... CV39, CV41, CV42 default 11 for fading in and out
+// CV36 ... CV41 default 11 for fading in and out
 // x x x x  x x x x
 //       +--+-+-+-+------ 5 bit for fading (expected time is this value multiplied with dim value in milliseconds)
 //                        if dim value is defined greater, then define the fade value smaller
