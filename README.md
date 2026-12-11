@@ -43,14 +43,5 @@ Diese Zuordnung der Vor- zu den Hauptsignalbegriffen wurde realisiert:
 Eine Anpassung der Helligkeit der Lichtquellen kann durch Dimmen mit PWM der ATmega-Ports über Konfigurationsvariablen erfolgen.\
 Für das langsame Ein-/Ausschalten (Fade-In und Fade-Out) der Lichtquellen sind weitere Konfigurationsvariablen definiert.
 
-## DCC-Funktionsdekoder
-
-### Zielstellung
-Mit dem Dekoder können sechs Ausgänge z.B. in einem Steuerwagen über die Funktionstasten geschaltet werden. Zwei dieser Ausgänge reagieren richtungsabhängig. Die Ausgänge sind dimmbar und können auf andere Funktionstasten gemappt werden. Die Richtungsabhängigkeit soll für 6 unabhängige Ausgänge abschaltbar sein.
-
-### Software
-Der Arduino-Sketch verwendet die [NmraDcc-Bibliothek](https://github.com/mrrwa/NmraDcc) von [MRRWA](http://mrrwa.org/), die über die Arduino-Bibliotheksverwaltung eingebunden werden kann. 
-
-## Installation
-Die Platine wird in der Arduino-IDE mit einem ISP-Programmer programmiert. Dafür sind an einer Seite Kontaktflächen angeordnet. Als erstes wird ein Bootloader programmiert. Die Vorgehensweise ist auf dieser [Wiki-Seite](https://simandit.de/simwiki/doku.php?id=weiteres:arduino:bootloader#atmega328) beschrieben.
+=weiteres:arduino:bootloader#atmega328) beschrieben.
 Weitere Informationen sind in der Dokumentation beschrieben.
