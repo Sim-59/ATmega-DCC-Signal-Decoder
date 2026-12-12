@@ -5,7 +5,7 @@ Ausgehend von der [4-Port-Variante](https://simandit.de/simwiki/doku.php?id=mode
 Mit Transistoren für die Funktionsausgänge wird die gleichgerichtete Gleisspannung geschaltet. Die Funktionsausgänge unterstützen Dimmen und Fade-In und FadeOut sowie Blinken. Für LEDs sind Bestückungsplätze für Vorwiderstände vorhanden.\
 Zur Erzeugung des ACK-Signals ist ein Anschluss vorgesehen, der vorübergehend zum Lesens der CVs durch einen Schalter oder Jumper überbrückt werden kann. CV-Schreiben ist auch ohne diesen möglich.
 
-## DCC-Signaldekoder
+## Der Signaldekoder
 ### Überblick
 Der **DCC-Signaldekoder** dient der Ansteuerung von Signalen mit den erweiterten Zubehör-Protokoll nach nach [NMRA s-9.2.1](https://www.nmra.org/sites/default/files/standards/sandrp/DCC/S/s-9.2.1_dcc_extended_packet_formats.pdf), Abs. 2.4.2. Entsprechend dieses Protokolls sind 255 Signalbilder an einer Decoderadresse möglich. Im ersten Normentwurf von 2012 wurden nur 5 Bit / 32 Signalbilder definiert. Rocrail unterstützt 32 Signalbilder.
 
