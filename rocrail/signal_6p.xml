@@ -2,8 +2,8 @@
   <remark text=" REV 1.0 Dec 2026 by Michael Hochmuth"/>
   <cvbyte nr="1" cat="address" desc="Accessory address-LSB" info="LSB for decoder address, 8 bit"/>
   <cvbyte nr="7" cat="version" desc="Manufacturer Version No" info="read only"/>
-  <cvbyte nr="64" cat="version" desc="Sub Version No" info="Version of the release"/>
   <cvbyte nr="8" cat="manufacturer" desc="Manufacturer ID" info="Write to this cv makes a factory reset"/>
+  <cvbyte nr="64" cat="version" desc="Sub Version No" info="Version of the release"/>
   <cvbyte nr="9" cat="address" desc="Accessory address-MSB" info="MSB for decoder address, 8 bit."/>
   <cvbyte nr="29" cat="config" desc="Configuration" info="Menu--&gt;DIP">
     <adip id="cv29">
@@ -79,34 +79,8 @@
   <cvbyte nr="119" cat="aspects 0...7" desc="Aspect 7 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
   <cvbyte nr="127" cat="aspects 0...7" desc="Aspect 7 config OUT5/OUT6" dipid="cv120" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
  
-  <cvbyte nr="128" cat="aspects 8...15" desc="Aspect 8 config OUT1...OUT4" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4">
-    <adip id="cv112">
-      <dipgroup caption="Outputs" type="1" ori="1" mask="48">
-        <dipvalue name="OUT1" value="1"/>
-        <dipvalue name="OUT2" value="2"/>
-        <dipvalue name="OUT3" value="4"/>
-        <dipvalue name="OUT4" value="8"/>
-      </dipgroup>
-      <dipgroup caption="Add Blinking" type="1" ori="1" mask="48">
-        <dipvalue name="" value="16"/>
-        <dipvalue name="" value="32"/>
-        <dipvalue name="" value="64"/>
-        <dipvalue name="" value="128"/>
-      </dipgroup>
-    </adip>
-  </cvbyte>
-  <cvbyte nr="136" cat="aspects 8...15" desc="Aspect 8 config OUT5/OUT6" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6">
-    <adip id="cv120">
-      <dipgroup caption="Outputs" type="1" ori="1" mask="48">
-        <dipvalue name="OUT5" value="1"/>
-        <dipvalue name="OUT6" value="2"/>
-      </dipgroup>
-      <dipgroup caption="Add Blinking" type="1" ori="1" mask="48">
-        <dipvalue name="" value="16"/>
-        <dipvalue name="" value="32"/>
-      </dipgroup>
-    </adip>
-  </cvbyte>
+  <cvbyte nr="128" cat="aspects 8...15" desc="Aspect 8 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="136" cat="aspects 8...15" desc="Aspect 8 config OUT5/OUT6" dipid="cv112" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
   <cvbyte nr="129" cat="aspects 8...15" desc="Aspect 9 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
   <cvbyte nr="137" cat="aspects 8...15" desc="Aspect 9 config OUT5/OUT6" dipid="cv120" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
   <cvbyte nr="130" cat="aspects 8...15" desc="Aspect 10 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
@@ -121,4 +95,14 @@
   <cvbyte nr="142" cat="aspects 8...15" desc="Aspect 14 config OUT5/OUT6" dipid="cv120" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
   <cvbyte nr="135" cat="aspects 8...15" desc="Aspect 15 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
   <cvbyte nr="143" cat="aspects 8...15" desc="Aspect 15 config OUT5/OUT6" dipid="cv120" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
+
+  <cvbyte nr="144" cat="aspects 16...19" desc="Aspect 16 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="148" cat="aspects 16...19" desc="Aspect 16 config OUT5/OUT6" dipid="cv120" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
+  <cvbyte nr="145" cat="aspects 16...19" desc="Aspect 17 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="149" cat="aspects 16...19" desc="Aspect 17 config OUT5/OUT6" dipid="cv120" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
+  <cvbyte nr="146" cat="aspects 16...19" desc="Aspect 18 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="150" cat="aspects 16...19" desc="Aspect 18 config OUT5/OUT6" dipid="cv120" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
+  <cvbyte nr="147" cat="aspects 16...19" desc="Aspect 19 config OUT1...OUT4" dipid="cv112" info="Menu--&gt;DIP; bit0...3 => aktivates OUT1...OUT4; bit4...7 => activates blinking OUT1...OUT4"/>
+  <cvbyte nr="151" cat="aspects 16...19" desc="Aspect 19 config OUT5/OUT6" dipid="cv120" info="Menu--&gt;DIP; bit0/1 => aktivates OUT5/OUT6; bit4/5 => activates blinking OUT5/OUT6"/>
+
 </decoder>
