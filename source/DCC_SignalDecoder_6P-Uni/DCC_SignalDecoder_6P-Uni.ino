@@ -1,7 +1,7 @@
 // DCC extended Accessories decoder for signals with 6 outputs with ATmega328
 // defaut CV configuration for simple HL-signals (EZMG) of DR (ESig und VSig)
 //
-// (c) Michael Hochmuth https://github.com/Sim-59                                2026-12-11
+// (c) Michael Hochmuth https://github.com/Sim-59                                2026-12-13
 // 6 output ports with PWM
 // CV reading at programming track (PT) is possible with a temporarily circuit for 60 mA load at one port
 //
@@ -87,13 +87,15 @@
 //     +---------------- Bit5=1 => OUT6 blink (0x20)  set also Bit1
 //
 // CV128 ... CV135 for definition of OUT1 ... OUT4 aspects 8 ... 15
-// CV136 ... CV143 for definition of OUT5, OUT6 aspects 8 ... 15
+// CV136 ... CV143 for definition of OUT5, OUT6    aspects 8 ... 15
+// CV144 ... CV147 for definition of OUT1 ... OUT4 aspects 16 ... 19
+// CV148 ... CV151 for definition of OUT5, OUT6    aspects 16 ... 19
 
 #include <NmraDcc.h>
 NmraDcc Dcc;
 
 #define MAN_VERSION       70   // used in init call, is read in CV#7
-#define SUB_VERSION       20
+#define SUB_VERSION       21
 
 //#define DEBUG
 //#define PROG_PIN
@@ -180,6 +182,15 @@ NmraDcc Dcc;
 #define CV_ASPECT_14V     142
 #define CV_ASPECT_15V     143
 
+#define CV_ASPECT_16      144
+#define CV_ASPECT_17      145
+#define CV_ASPECT_18      146
+#define CV_ASPECT_19      147
+
+#define CV_ASPECT_16V     148
+#define CV_ASPECT_17V     149
+#define CV_ASPECT_18V     150
+#define CV_ASPECT_19V     151
 
 
 #define OUT1_ON  out1_fadeIn = true; out1_fadeInSet = true; out1_fadeOut = false; Blink_out1 = false;
@@ -222,8 +233,10 @@ uint8_t cv_fade_out5, cv_fade_out6;
 uint8_t cv_blink_perc, cv_fade_pause_cfg;
 uint8_t cv_asp0, cv_asp1, cv_asp2, cv_asp3, cv_asp4, cv_asp5, cv_asp6, cv_asp7;
 uint8_t cv_asp8, cv_asp9, cv_asp10, cv_asp11, cv_asp12, cv_asp13, cv_asp14, cv_asp15;
+uint8_t cv_asp16, cv_asp17, cv_asp18, cv_asp19;
 uint8_t cv_asp0v, cv_asp1v, cv_asp2v, cv_asp3v, cv_asp4v, cv_asp5v, cv_asp6v, cv_asp7v;
 uint8_t cv_asp8v, cv_asp9v, cv_asp10v, cv_asp11v, cv_asp12v, cv_asp13v, cv_asp14v, cv_asp15v;
+uint8_t cv_asp16v, cv_asp17v, cv_asp18v, cv_asp19v;
 
 // Exponentielles Feld Basis  f(x)=255*(x/31​)^2
 uint8_t dimArray[32] = {0,0,1,2,4,7,10,13,17,21,27,32,38,45,52,60,68,77,86,96,106,117,128,140,153,166,179,193,208,223,239,255};
@@ -1004,6 +1017,187 @@ void Run_HL_ASPECT( uint16_t SIGN_addr, uint8_t SIGN_aspect ) {
       #endif
       break;
 	  }
+    case 16: {
+      asp_value = cv_asp16 & 0x011;                         
+      switch (asp_value) {
+        case 0x01: OUT1_ON; break;
+        case 0x11: OUT1_BLINK; break;
+        case 0x00: OUT1_OFF; break;
+      }
+      asp_value = cv_asp16 & 0x22;
+      switch (asp_value) {
+        case 0x02: OUT2_ON; break;
+        case 0x22: OUT2_BLINK; break;
+        case 0x00: OUT2_OFF; break;
+      }
+      asp_value = cv_asp16 & 0x44;
+      switch (asp_value) {
+        case 0x04: OUT3_ON; break;
+        case 0x44: OUT3_BLINK; break;
+        case 0x00: OUT3_OFF; break;
+      }
+      asp_value = cv_asp16 & 0x88;
+      switch (asp_value) {
+        case 0x08: OUT4_ON; break;
+        case 0x88: OUT4_BLINK; break;
+        case 0x00: OUT4_OFF; break;
+      }
+      fadePause = true;
+
+      asp_value = cv_asp16v & 0x11;
+      switch (asp_value) {
+        case 0x01: OUT5_ON; break;
+        case 0x11: OUT5_BLINK; break;
+        case 0x00: OUT5_OFF; break;
+      }
+      asp_value = cv_asp16v & 0x22;
+      switch (asp_value) {
+        case 0x02: OUT6_ON; break;
+        case 0x22: OUT6_BLINK; break;
+        case 0x00: OUT6_OFF; break;
+      }
+
+      #if defined DEBUG  
+        Serial.println("Aspect 16");
+      #endif
+      break;
+	  }
+    case 17: {
+      asp_value = cv_asp17 & 0x011;                         
+      switch (asp_value) {
+        case 0x01: OUT1_ON; break;
+        case 0x11: OUT1_BLINK; break;
+        case 0x00: OUT1_OFF; break;
+      }
+      asp_value = cv_asp17 & 0x22;
+      switch (asp_value) {
+        case 0x02: OUT2_ON; break;
+        case 0x22: OUT2_BLINK; break;
+        case 0x00: OUT2_OFF; break;
+      }
+      asp_value = cv_asp17 & 0x44;
+      switch (asp_value) {
+        case 0x04: OUT3_ON; break;
+        case 0x44: OUT3_BLINK; break;
+        case 0x00: OUT3_OFF; break;
+      }
+      asp_value = cv_asp17 & 0x88;
+      switch (asp_value) {
+        case 0x08: OUT4_ON; break;
+        case 0x88: OUT4_BLINK; break;
+        case 0x00: OUT4_OFF; break;
+      }
+      fadePause = true;
+
+      asp_value = cv_asp17v & 0x11;
+      switch (asp_value) {
+        case 0x01: OUT5_ON; break;
+        case 0x11: OUT5_BLINK; break;
+        case 0x00: OUT5_OFF; break;
+      }
+      asp_value = cv_asp17v & 0x22;
+      switch (asp_value) {
+        case 0x02: OUT6_ON; break;
+        case 0x22: OUT6_BLINK; break;
+        case 0x00: OUT6_OFF; break;
+      }
+
+      #if defined DEBUG  
+        Serial.println("Aspect 17");
+      #endif
+      break;
+	  }
+    case 18: {
+      asp_value = cv_asp18 & 0x011;                         
+      switch (asp_value) {
+        case 0x01: OUT1_ON; break;
+        case 0x11: OUT1_BLINK; break;
+        case 0x00: OUT1_OFF; break;
+      }
+      asp_value = cv_asp18 & 0x22;
+      switch (asp_value) {
+        case 0x02: OUT2_ON; break;
+        case 0x22: OUT2_BLINK; break;
+        case 0x00: OUT2_OFF; break;
+      }
+      asp_value = cv_asp18 & 0x44;
+      switch (asp_value) {
+        case 0x04: OUT3_ON; break;
+        case 0x44: OUT3_BLINK; break;
+        case 0x00: OUT3_OFF; break;
+      }
+      asp_value = cv_asp18 & 0x88;
+      switch (asp_value) {
+        case 0x08: OUT4_ON; break;
+        case 0x88: OUT4_BLINK; break;
+        case 0x00: OUT4_OFF; break;
+      }
+      fadePause = true;
+
+      asp_value = cv_asp18v & 0x11;
+      switch (asp_value) {
+        case 0x01: OUT5_ON; break;
+        case 0x11: OUT5_BLINK; break;
+        case 0x00: OUT5_OFF; break;
+      }
+      asp_value = cv_asp18v & 0x22;
+      switch (asp_value) {
+        case 0x02: OUT6_ON; break;
+        case 0x22: OUT6_BLINK; break;
+        case 0x00: OUT6_OFF; break;
+      }
+
+      #if defined DEBUG  
+        Serial.println("Aspect 18");
+      #endif
+      break;
+	  }
+    case 19: {
+      asp_value = cv_asp19 & 0x011;                         
+      switch (asp_value) {
+        case 0x01: OUT1_ON; break;
+        case 0x11: OUT1_BLINK; break;
+        case 0x00: OUT1_OFF; break;
+      }
+      asp_value = cv_asp19 & 0x22;
+      switch (asp_value) {
+        case 0x02: OUT2_ON; break;
+        case 0x22: OUT2_BLINK; break;
+        case 0x00: OUT2_OFF; break;
+      }
+      asp_value = cv_asp19 & 0x44;
+      switch (asp_value) {
+        case 0x04: OUT3_ON; break;
+        case 0x44: OUT3_BLINK; break;
+        case 0x00: OUT3_OFF; break;
+      }
+      asp_value = cv_asp19 & 0x88;
+      switch (asp_value) {
+        case 0x08: OUT4_ON; break;
+        case 0x88: OUT4_BLINK; break;
+        case 0x00: OUT4_OFF; break;
+      }
+      fadePause = true;
+
+      asp_value = cv_asp19v & 0x11;
+      switch (asp_value) {
+        case 0x01: OUT5_ON; break;
+        case 0x11: OUT5_BLINK; break;
+        case 0x00: OUT5_OFF; break;
+      }
+      asp_value = cv_asp19v & 0x22;
+      switch (asp_value) {
+        case 0x02: OUT6_ON; break;
+        case 0x22: OUT6_BLINK; break;
+        case 0x00: OUT6_OFF; break;
+      }
+
+      #if defined DEBUG  
+        Serial.println("Aspect 19");
+      #endif
+      break;
+	  }
+
     default:                            // alles aus
       OUT1_OFF
       OUT2_OFF
@@ -1067,6 +1261,10 @@ CVPair FactoryDefaultCVs[] = {
   {CV_ASPECT_12,0},
   {CV_ASPECT_13,0},
   {CV_ASPECT_14,0},
+  {CV_ASPECT_16,0},
+  {CV_ASPECT_17,0},
+  {CV_ASPECT_18,0},
+  {CV_ASPECT_19,0},
   {CV_ASPECT_15,0},
   {CV_ASPECT_8V,0},
   {CV_ASPECT_9V,0},
@@ -1076,6 +1274,10 @@ CVPair FactoryDefaultCVs[] = {
   {CV_ASPECT_13V,0},
   {CV_ASPECT_14V,0},
   {CV_ASPECT_15V,0},
+  {CV_ASPECT_16V,0},
+  {CV_ASPECT_17V,0},
+  {CV_ASPECT_18V,0},
+  {CV_ASPECT_19V,0},
 };
 
 //uint8_t FactoryDefaultCVIndex = sizeof(FactoryDefaultCVs) / sizeof(CVPair);
@@ -1422,6 +1624,16 @@ void setup() {
   cv_asp13v = Dcc.getCV(CV_ASPECT_13V);
   cv_asp14v = Dcc.getCV(CV_ASPECT_14V);
   cv_asp15v = Dcc.getCV(CV_ASPECT_15V);
+
+  cv_asp16 = Dcc.getCV(CV_ASPECT_16);
+  cv_asp17 = Dcc.getCV(CV_ASPECT_17);
+  cv_asp18 = Dcc.getCV(CV_ASPECT_18);
+  cv_asp19 = Dcc.getCV(CV_ASPECT_19);
+
+  cv_asp16v = Dcc.getCV(CV_ASPECT_16V);
+  cv_asp17v = Dcc.getCV(CV_ASPECT_17V);
+  cv_asp18v = Dcc.getCV(CV_ASPECT_18V);
+  cv_asp19v = Dcc.getCV(CV_ASPECT_19V);
 
   pinMode(DCC_PIN, INPUT);          // DCC Eingang
 
